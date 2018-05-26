@@ -1,3 +1,12 @@
+### Picamera setup
+
+This is a simple enabling of the interface in the configuration helper:
+```bash
+sudo raspi-config
+```
+Interfacing Options -> Camera -> Enable
+
+
 ### I2C setup
 We need to set up the i2c bus in order to interface with the PWM.
 * Install the necessary libraries:
@@ -5,10 +14,11 @@ We need to set up the i2c bus in order to interface with the PWM.
 sudo apt-get install -y python-smbus
 sudo apt-get install -y i2c-tools
 ```
-* Enable Interfacing Options -> I2C within:
+* Enable the interface in the configuration helper:
 ```bash
 sudo raspi-config
 ```
+Interfacing Options -> I2C -> Enable
 Then reboot and reconnect. 
 * As a check:
 ```bash
