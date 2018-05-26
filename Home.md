@@ -1,5 +1,3 @@
-# muleAI
-
 **muleAI** is a lightweight python library that facilitates research and development in autonomous mobility at RC-scale.  Indeed, your RC-car will take on a life of its own!
 
 
