@@ -11,6 +11,7 @@
     * [Opencv installation](./BYOM:-software#opencv-installation)
     * [muleAI installation](./BYOM:-software#muleAI)
 * [BYOM: peripherals](./BYOM:-peripherals)
+    * [Picamera setup](./BYOM:-peripherals#picamera-setup)
     * [I2C setup](./BYOM:-peripherals#i2c-setup)
 * Customizations
     * [Bash profile](./Bash-profile)
