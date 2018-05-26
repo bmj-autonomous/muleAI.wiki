@@ -1,0 +1,16 @@
+* [Home](.)
+* [BYOM: hardware](./BYOM:-hardware)
+* [BYOM: software](./BYOM:-software)
+    * [Raspberry Pi image](./BYOM:-software#raspberry-pi-image)
+    * [Pi initialization](./BYOM:-software#pi-initialization)
+    * [Wifi setup](./BYOM:-software#wifi-setup)
+    * [I2C setup](./BYOM:-software#i2c-setup)
+    * [Environment setup](./BYOM:-software#environment-setup)
+    * [Python setup](./BYOM:-software#python-setup)
+    * [Tensorflow installation](./BYOM:-software#tensorflow-installation)
+    * [Opencv installation](./BYOM:-software#opencv-installation)
+    * [muleAI installation](./BYOM:-software#muleAI)
+* Customizations
+    * [Bash profile](./Bash-profile)
+* Drive
+    * [Find IP address](./Find-IP)
