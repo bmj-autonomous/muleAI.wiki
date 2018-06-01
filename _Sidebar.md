@@ -16,7 +16,7 @@
     * [I2C setup](./BYOM:-peripherals#i2c-setup)
 * [Customizations](./Customizations)
     * [Shell profile](./Customizations#shell-profile)
-    * [Auxiliary hardward](./Customizations#auxiliary-hardware)
+    * [Auxiliary hardware](./Customizations#auxiliary-hardware)
 * [Drive](./Drive)
     * [Find IP address](./Drive#find-ip)
 * [Projects](./Projects)
