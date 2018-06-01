@@ -1,5 +1,349 @@
+As we have mentioned many times around this wiki, we owe a great debt to the work and help of the
+donkey car community.  Here are some legacy instructions from the donkey repo that will be phased
+out as the mule gains greater autonomy from its donkey progenitor.
 
-# DS3 Controls
+
+
+### Installation overview
+
+* The github repo is [cloned](#1-clone-repo) to local. 
+* The repo package is [installed](#2-install) `pip install setup.py`
+    * The [setup.py](https://github.com/MarcusJones/donkey_ai/wiki/Install:-options-in-setup.py) script has various options set
+    * An egg link is created ./anaconda3/lib/python3.6/site-packages/donkeycar.egg-link, pointing to the local git repo
+    * A CLI [entry point](#entry_points) is created at /bin/donkey = `execute_from_command_line()`; 
+* From the [donkey CLI](#3-donkey-command), the [createcar](#31-donkey-createcar) command is called
+
+* Clone repo
+`git clone ...`
+
+* Install
+After setup and pull of the repo, the package is installed;
+
+```
+pip install -e donkeycar
+```
+
+The flag -e: Install a local project in "editable" mode. 
+
+Alternatively, 
+```
+python setup.py install
+```
+
+Does the same, except with no pip environment tracking. 
+
+
+
+* Donkey command
+
+When calling 'donkey' at CLI, the /bin/donkey file is called;
+```
+#!/home/batman/anaconda3/bin/python
+# EASY-INSTALL-ENTRY-SCRIPT: 'donkeycar','console_scripts','donkey'
+__requires__ = 'donkeycar'
+import re
+import sys
+from pkg_resources import load_entry_point
+
+if __name__ == '__main__':
+    sys.argv[0] = re.sub(r'(-script\.pyw?|\.exe)?$', '', sys.argv[0])
+    sys.exit(
+        load_entry_point('donkeycar', 'console_scripts', 'donkey')()
+    )
+```
+
+Therefore, the defined mapping `donkeycar=donkeycar.management.base:execute_from_command_line` is loaded, and the `execute_from_command_line()` function is called. 
+
+* Donkey createcar
+
+Default setup:
+`donkey createcar --path ~/d2`
+
+Other options;
+    * `--path` path where to create car folder
+    * `--template` name of car template to use
+    * `--overwrite` should replace existing files
+
+This command performs the following steps;
+    * Creates base path and folders /models, /data, /logs
+    * Copies the template file (default is `donkey2.py`) into `/manage.py`
+    * Copies `config_default.py`  into `config.py`
+
+
+
+
+
+
+
+
+
+
+### Configuration options
+
+
+A selected subset of configuration options in setup.py:
+```
+car_templates=['templates/*']
+web_controller_html = package_files('donkeycar/parts/web_controller/templates', 'donkeycar/')
+extra_files = car_templates + web_controller_html
+
+setup(name='donkeycar',
+
+    license='MIT',
+
+    entry_points={'console_scripts': ['donkey=donkeycar.management.base:execute_from_command_line',],},
+
+    install_requires=['numpy', 'pillow','docopt','tornado','requests','keras','h5py','python-socketio',
+                                    'flask','eventlet','moviepy','pandas',],
+    extras_require={'pi': [
+                        'picamera',
+                        'Adafruit_PCA9685',
+                        ]},
+
+    package_data={'donkeycar': extra_files,},
+
+    include_package_data=True,
+
+    packages=find_packages(exclude=(['tests', 'docs', 'site', 'env'])),
+)
+```
+
+These files are passed into setup. 
+
+Template files are copied into the target directory:
+
+* `config_defaults.py` - Settings for i.e. Image res, Loop frequency, Paths, PWM settings
+* `donkey2.py` - Functions `drive`, `train`. 
+* `square.py` - Functions `drive`, `train`. Alternate? Web controller? Delete this???
+* `time_stack.py` - Functions `drive`, `train`. Alternate? Delete this???
+* `tk1.py` - Script to drive a donkey car using a webserver hosted on the vehicle. ? 
+
+
+The following commands are exposed in `donkeycar.management.base:execute_from_command_line()`
+
+The exposed args are all subclassed from `BaseCommand`. 
+
+
+
+### Entry points
+From SO: The most popular kind of entry point is the "console_script" entry point, which points to a function that you want made available as a command-line tool to whoever installs your package. 
+
+In this case, the function `execute_from_command_line()` is exposed to CLI by calling `donkey` with a command. (This links into the base.py?). 
+
+~~~
+~$ which donkey
+/home/batman/anaconda3/bin/donkey
+~~~
+
+
+
+
+
+~~~
+    commands = {
+            'createcar': CreateCar,
+            'findcar': FindCar,
+            'calibrate': CalibrateCar,
+            'tubclean': TubManager,
+            'tubhist': ShowHistogram,
+            'tubplot': ShowPredictionPlots,
+            'tubcheck': TubCheck,
+            'makemovie': MakeMovie,
+            'sim': Sim,
+                }
+
+~~~
+* findcar=FindCar
+No args. 
+Run: 
+
+~~~
+        print('Looking up your computer IP address...')
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8",80))
+        ip = s.getsockname()[0] 
+        print('Your IP address: %s ' %s.getsockname()[0])
+        s.close()
+        
+        print("Finding your car's IP address...")
+        cmd = "sudo nmap -sP " + ip + "/24 | awk '/^Nmap/{ip=$NF}/B8:27:EB/{print ip}'"
+        print("Your car's ip address is:" )
+        os.system(cmd)
+~~~
+* createcar=CreateCar
+
+~~~
+        parser = argparse.ArgumentParser(prog='createcar', usage='%(prog)s [options]')
+        parser.add_argument('--path', default=None, help='path where to create car folder')
+        parser.add_argument('--template', default=None, help='name of car template to use')
+        parser.add_argument('--overwrite', action='store_true', help='should replace existing files')
+~~~
+
+
+* NOT EXPOSED: ShowHistogram
+Produce a histogram of record type frequency in the given tub
+
+* NOT EXPOSED: ShowPredictionPlots
+Plot model predictions for angle and throttle against data from tubs.
+
+
+
+
+### Drive
+
+* Get IP of host and Pi:
+
+`~ $ hostname -I`
+
+e.g. Laptop 192.168.2.137     Pi 192.168.2.127
+
+1) usr@host ~ $ sudo donkey findcar # Scan for car
+2) usr@host ~ $ ping x.x.x.x # If you know the IP or resolved host name
+
+If not found, log into the Pi:
+
+1) pi@dtwo ~ $ ping google.com # Check for network
+
+
+
+* Connect
+
+Normal start
+1) Connect to car from host
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* Search for the IP
+~/git/donkey/donkey findcar # Retruns IP
+
+* Test the IP
+ping xxx.xxx.xxx.xxx # Use IP
+* Host name is 'dtwo'
+ping dtwo # DOES NOT WORK
+ping dtwo.local # This works
+
+* SSH into the RPi
+ssh pi@dtwo
+asdfasdf # Password
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Start driving
+2) At the RPi SSH CLI
+
+    * Go  into d2 directory (where this car template project was created) 
+    * Run python  manage.py drive 
+    * This starts a  web server at <pi ip address>:8887 4.   
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# 
+cd d2
+python manage.py drive
+# OR
+ddrive # alias = python manage.py drive
+jsdrive #alias = python manage.py drive --js
+
+# Check the http server
+# <pi ip>:8887/drive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Start recording: CIRCLE
+
+* Transfer JPG to host laptop
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Transfer from pi to Laptop
+rsync -r pi@dtwo:~/d2/data/tub_30_18-03-28 ~/d2/data
+rsync -r pi@dtwo:~/d2/data/tub_47_18-04-08 ~/d2/data
+rsync -r pi@192.168.2.137:~/d2/data/tub_51_18-04-09 ~/d2/data
+rsync -r pi@192.168.2.160:~/d2/data/tub_61_18-04-11 ~/d2/data
+
+
+# Transfer, verbose: 
+rsync -rv pi@dtwo:~/d2/data/tub_30_18-03-28 ~/d2/data
+
+# Sync a directory
+rsync -r pi@dtwo:~/d2/data/  ~/d2/data/
+
+rsync -opts <sourcedir> <targetdir>
+     -v, --verbose               increase verbosity
+    -r, --recursive             recurse into directories
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Train model
+**ACTIVATE the environment!!!**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+act drive
+python ~/d2/manage.py train --tub ~/d2/data/tub_30_18-03-28 --model ~/d2/models/mypilot2
+python ~/d2/manage.py train --tub ~/d2/data/tub_47_18-04-08 --model ~/d2/models/mypilot3
+python ~/d2/manage.py train --tub ~/d2/data/tub_51_18-04-09 --model ~/d2/models/mypilot51
+python ~/d2/manage.py train --tub ~/d2/data/tub_61_18-04-11 --model ~/d2/models/mypilot61
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+(Syntax)
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ python ~/d2/manage.py train 
+    --tub <tub folder names comma separated> 
+    --model ./models/mypilot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+python ~/d2/manage.py train --tub ./data/tub_9_18-03-25 --model mypilot
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Transfer model to car
+rsync -v ~/d2/models/mypilot3 pi@dtwo:~/d2/models/
+rsync -v ~/d2/models/mypilot51 pi@192.168.2.137:~/d2/models/
+rsync -v ~/d2/models/mypilot61 pi@192.168.2.160:~/d2/models/
+
+Transfering a model BACK from the pi...
+rsync -v pi@dtwo:~/d2/models/mypilot2 ~/d2/models
+
+Syntax
+rsync -r ~/d2/models/ pi@<your_ip_address>:~/d2/models/
+rsync -r ~/d2/models/ pi@dtwo:~/d2/models/
+rsync -r ~/d2/models/ pi@dtwo:~/d2/models/
+
+
+* Autonomous drive
+
+
+Syntax
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+python ~/d2/manage.py drive --model ~/d2/models/MODELNAME
+
+
+python manage.py drive --model ~/d2/models/mypilot
+python manage.py drive --model ~/d2/models/mypilot2
+python ~/d2/manage.py drive --model ~/d2/models/mypilot3
+python ~/d2/manage.py drive --model ~/d2/models/mypilot51
+python ~/d2/manage.py drive --model ~/d2/models/mypilot61
+
+192.168.2.127:8887
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+Go to web browser
+ 
+<IP ADDRESS OF PI>:8887
+
+Select constant throttle, try 17%
+
+Select local angle 
+
+Press i key to start
+
+Start recording
+
+
+
+### Joystick
+
+* DS3 Controls
         * top2 = PS3 dpad up => increase throttle scale
         * base = PS3 dpad down => decrease throttle scale
         * base2 = PS3 dpad left => increase steering scale
@@ -17,7 +361,7 @@
         * cross = PS3 cross => decrease max throttle
 
 
-# Web controller throttle limit
+* Web controller throttle limit
 Edit the list
 /donkeycar/parts/web_controller/templates/vehicle.html
 
@@ -38,7 +382,7 @@ Edit the list
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
         
-# Data object
+* Data object
 
 
 
@@ -57,7 +401,7 @@ def post(self):
         self.application.throttle = data['throttle']
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# Keyboard functions
+* Keyboard functions
 /donkeycar/parts/web_controller/templates/static/main.js
 
 Editing functions made NO CHANGE
@@ -95,7 +439,7 @@ Editing functions made NO CHANGE
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# Joystick controller
+* Joystick controller
 
 
 
@@ -300,3 +644,5 @@ class JoystickController(object):
         self.running = False
         time.sleep(0.5)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
