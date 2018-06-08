@@ -2,15 +2,42 @@ As we have mentioned many times around this wiki, we owe a great debt to the wor
 donkey car community.  Here are some legacy instructions from the donkey repo that will be phased
 out as the mule gains greater autonomy from its donkey progenitor.
 
+## Flash SD
+1. Download prebuilt zipped disk image
+1. Insert SD, ensure write enabled
+1. Open Etcher
+1. Flash
 
+## Setup WiFi
+Create the `wpa_supplicant.conf` file in the root of the boot. This file will be moved to `/etc/wpa_supplicant/wpa_supplicant.conf` on first boot.
+
+```
+country=DE
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+    ssid="<your network name>"
+    psk="<your password>"
+}
+```
+
+## Host Setup
+1. Setup venv
+  * `sudo apt-get install virtualenv build-essential python3-dev gfortran libhdf5-dev`
+  * `~ $ virtualenv env -p python3`
+  * `source env/bin/activate`
+1. Install dependencies
+  * `pip install keras==2.0.6`
+  * `pip install tensorflow==1.3.0`
 
 ### Installation overview
 
-* The github repo is [cloned](#1-clone-repo) to local. 
+* The github repo is [cloned](#1-clone-repo) to local.
 * The repo package is [installed](#2-install) `pip install setup.py`
     * The [setup.py](https://github.com/MarcusJones/donkey_ai/wiki/Install:-options-in-setup.py) script has various options set
     * An egg link is created ./anaconda3/lib/python3.6/site-packages/donkeycar.egg-link, pointing to the local git repo
-    * A CLI [entry point](#entry_points) is created at /bin/donkey = `execute_from_command_line()`; 
+    * A CLI [entry point](#entry_points) is created at /bin/donkey = `execute_from_command_line()`;
 * From the [donkey CLI](#3-donkey-command), the [createcar](#31-donkey-createcar) command is called
 
 * Clone repo
@@ -23,14 +50,14 @@ After setup and pull of the repo, the package is installed;
 pip install -e donkeycar
 ```
 
-The flag -e: Install a local project in "editable" mode. 
+The flag -e: Install a local project in "editable" mode.
 
-Alternatively, 
+Alternatively,
 ```
 python setup.py install
 ```
 
-Does the same, except with no pip environment tracking. 
+Does the same, except with no pip environment tracking.
 
 
 
@@ -52,7 +79,7 @@ if __name__ == '__main__':
     )
 ```
 
-Therefore, the defined mapping `donkeycar=donkeycar.management.base:execute_from_command_line` is loaded, and the `execute_from_command_line()` function is called. 
+Therefore, the defined mapping `donkeycar=donkeycar.management.base:execute_from_command_line` is loaded, and the `execute_from_command_line()` function is called.
 
 * Donkey createcar
 
@@ -108,27 +135,27 @@ setup(name='donkeycar',
 )
 ```
 
-These files are passed into setup. 
+These files are passed into setup.
 
 Template files are copied into the target directory:
 
 * `config_defaults.py` - Settings for i.e. Image res, Loop frequency, Paths, PWM settings
-* `donkey2.py` - Functions `drive`, `train`. 
+* `donkey2.py` - Functions `drive`, `train`.
 * `square.py` - Functions `drive`, `train`. Alternate? Web controller? Delete this???
 * `time_stack.py` - Functions `drive`, `train`. Alternate? Delete this???
-* `tk1.py` - Script to drive a donkey car using a webserver hosted on the vehicle. ? 
+* `tk1.py` - Script to drive a donkey car using a webserver hosted on the vehicle. ?
 
 
 The following commands are exposed in `donkeycar.management.base:execute_from_command_line()`
 
-The exposed args are all subclassed from `BaseCommand`. 
+The exposed args are all subclassed from `BaseCommand`.
 
 
 
 ### Entry points
-From SO: The most popular kind of entry point is the "console_script" entry point, which points to a function that you want made available as a command-line tool to whoever installs your package. 
+From SO: The most popular kind of entry point is the "console_script" entry point, which points to a function that you want made available as a command-line tool to whoever installs your package.
 
-In this case, the function `execute_from_command_line()` is exposed to CLI by calling `donkey` with a command. (This links into the base.py?). 
+In this case, the function `execute_from_command_line()` is exposed to CLI by calling `donkey` with a command. (This links into the base.py?).
 
 ~~~
 ~$ which donkey
@@ -154,17 +181,17 @@ In this case, the function `execute_from_command_line()` is exposed to CLI by ca
 
 ~~~
 * findcar=FindCar
-No args. 
-Run: 
+No args.
+Run:
 
 ~~~
         print('Looking up your computer IP address...')
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.connect(("8.8.8.8",80))
-        ip = s.getsockname()[0] 
+        ip = s.getsockname()[0]
         print('Your IP address: %s ' %s.getsockname()[0])
         s.close()
-        
+
         print("Finding your car's IP address...")
         cmd = "sudo nmap -sP " + ip + "/24 | awk '/^Nmap/{ip=$NF}/B8:27:EB/{print ip}'"
         print("Your car's ip address is:" )
@@ -229,12 +256,12 @@ asdfasdf # Password
 * Start driving
 2) At the RPi SSH CLI
 
-    * Go  into d2 directory (where this car template project was created) 
-    * Run python  manage.py drive 
-    * This starts a  web server at <pi ip address>:8887 4.   
+    * Go  into d2 directory (where this car template project was created)
+    * Run python  manage.py drive
+    * This starts a  web server at <pi ip address>:8887 4.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# 
+#
 cd d2
 python manage.py drive
 # OR
@@ -257,7 +284,7 @@ rsync -r pi@192.168.2.137:~/d2/data/tub_51_18-04-09 ~/d2/data
 rsync -r pi@192.168.2.160:~/d2/data/tub_61_18-04-11 ~/d2/data
 
 
-# Transfer, verbose: 
+# Transfer, verbose:
 rsync -rv pi@dtwo:~/d2/data/tub_30_18-03-28 ~/d2/data
 
 # Sync a directory
@@ -283,8 +310,8 @@ python ~/d2/manage.py train --tub ~/d2/data/tub_61_18-04-11 --model ~/d2/models/
 (Syntax)
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- python ~/d2/manage.py train 
-    --tub <tub folder names comma separated> 
+ python ~/d2/manage.py train
+    --tub <tub folder names comma separated>
     --model ./models/mypilot
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -328,12 +355,12 @@ python ~/d2/manage.py drive --model ~/d2/models/mypilot61
 
 
 Go to web browser
- 
+
 <IP ADDRESS OF PI>:8887
 
 Select constant throttle, try 17%
 
-Select local angle 
+Select local angle
 
 Press i key to start
 
@@ -381,7 +408,7 @@ Edit the list
           </div>
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-        
+
 * Data object
 
 
@@ -390,7 +417,7 @@ Edit the list
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# line 155    
+# line 155
 def post(self):
         '''
         Receive post requests as user changes the angle
@@ -506,13 +533,13 @@ class JoystickController(object):
         button map name => PS3 button => function
         * top2 = PS3 dpad up => increase throttle scale
         * base = PS3 dpad down => decrease throttle scale
-        * base2 = PS3 dpad left => increase steering scale 
+        * base2 = PS3 dpad left => increase steering scale
         * pinkie = PS3 dpad right => decrease steering scale
         * trigger = PS3 select => switch modes
         * top = PS3 start => toggle constant throttle
-        * base5 = PS3 left trigger 1 
+        * base5 = PS3 left trigger 1
         * base3 = PS3 left trigger 2
-        * base6 = PS3 right trigger 1 
+        * base6 = PS3 right trigger 1
         * base4 = PS3 right trigger 2
         * thumb2 = PS3 right thumb
         * thumb = PS3 left thumb
@@ -527,7 +554,7 @@ class JoystickController(object):
 
         while self.running:
             button, button_state, axis, axis_val = self.js.poll()
-        
+
             if axis == self.steering_axis:
                 self.angle = self.steering_scale * axis_val
                 print("angle", self.angle)
@@ -537,7 +564,7 @@ class JoystickController(object):
                 self.throttle = (self.throttle_scale * axis_val * self.max_throttle)
                 print("throttle", self.throttle)
                 self.on_throttle_changes()
-            
+
             if button == 'trigger' and button_state == 1:
                 '''
                 switch modes from:
@@ -585,7 +612,7 @@ class JoystickController(object):
                 if self.constant_throttle:
                     self.throttle = self.max_throttle
                     self.on_throttle_changes()
-                    
+
                 print('max_throttle:', self.max_throttle)
 
             if button == 'base' and button_state == 1:
@@ -628,7 +655,7 @@ class JoystickController(object):
                     self.constant_throttle = True
                     self.throttle = self.max_throttle
                     self.on_throttle_changes()
-                print('constant_throttle:', self.constant_throttle)           
+                print('constant_throttle:', self.constant_throttle)
 
             time.sleep(self.poll_delay)
 
@@ -644,5 +671,3 @@ class JoystickController(object):
         self.running = False
         time.sleep(0.5)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-

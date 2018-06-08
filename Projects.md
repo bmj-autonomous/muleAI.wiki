@@ -8,20 +8,20 @@ https://github.com/Motion-Project
 
 * For MMAL camera
 
-`sudo modprobe bcm2835-v4l2 ` 
+`sudo modprobe bcm2835-v4l2 `
 
 Raspberry Pi cameras can be set up two different ways. If Motion is installed by using the apt packages (e.g. apt-get install motion), then the camera must be set up using the bcm2835-v4l2 module which creates a v4l2 device for the camera. Users will need to install this module using the command sudo modprobe bcm2835-v4l2. This will set up the camera as a normal v4l2 device and it can be accessed via a standard /dev/videoX device. If Motion is built from source or installed via the deb packages on the project release page, then an additional option is to set up the camera using the mmalcam_name parameter or using the bcm2835-v4l2 module. When Motion is installed via apt, the mmalcam option is not available.
 
 
-* Outdated? 
+* Outdated?
 To work with the Pi Camera you need a special version of Motion that supports MMAL cameras. The easiest way to install this is by downloading and installing a deb file as follows
 ```
-wget github.com/Motion-Project/motion/releases/download/release-4.0.1/pi_jessie_motion_4.0.1-1_armhf.deb 
+wget github.com/Motion-Project/motion/releases/download/release-4.0.1/pi_jessie_motion_4.0.1-1_armhf.deb
 ```
 
 
-* Alternatively, use Motioneyeos? 
-This is a full OS instead, can try another time: 
+* Alternatively, use Motioneyeos?
+This is a full OS instead, can try another time:
 https://github.com/ccrisan/motioneyeos/releases
 ```
 wget https://github.com/ccrisan/motioneyeos/releases/download/20180401/motioneyeos-raspberrypi3-20180401.img.xz
@@ -30,20 +30,20 @@ wget https://github.com/ccrisan/motioneyeos/releases/download/20180401/motioneye
 * Or OpenCV?
 
 
-### Virtualize: linux host
+### [INACTIVE] Virtualize linux host
 
 VM created with with Linux Mint Cinnamon
 
 Donkey r00
 user: jetmule
-pass: 
+pass:
 
 Base mem 8192 MB
 
 Processors 4
 
 
-### Virtualize: RPi 
+### [INACTIVE] Virtualize RPi 
 
 (No success yet)
 
@@ -86,7 +86,7 @@ You can check on your image using the qemu-img info command
 *  Download the Kernal
 https://github.com/dhruvvyas90/qemu-rpi-kernel
 
-Into: 
+Into:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ~/qemu/kernel-qemu-4.9.59-stretch
@@ -122,7 +122,7 @@ sudo qemu-system-arm \
     * -net: this configures the machine's network stack to attach a NIC, use the user-mode stack, connect the host's vnet0 TAP device to the new NIC and don't use config scripts.
 
 
-* Attempt 1: 
+* Attempt 1:
 
 Error: unrecognized/unsupported machine ID (r1 = 0x00000183).
 Available machine support:
@@ -130,7 +130,7 @@ ID (hex)	NAME
 ffffffff	Generic DT based system
 ffffffff	ARM-Versatile (Device Tree Support)
 
-* Attempt 2: 
+* Attempt 2:
 
 Change image to raspbian-stretch-lite.qcow
 sudo qemu-system-arm \
@@ -145,7 +145,7 @@ sudo qemu-system-arm \
 -net tap,ifname=vnet0,script=no,downscript=no
 
 
-* Attempt 3: 
+* Attempt 3:
 
 Change image to 2017-11-29-raspbian-stretch.zip
 qemu-img convert -f raw -O qcow2 2017-11-29-raspbian-stretch.img raspbian-stretch.qcow

@@ -1,0 +1,32 @@
+## [A] 64 GB - Mule
+
+## [B] 32 GB - virgen donkeycar
+### Install
+1. Pure donkeycar image install
+1. `ssh pi@d2` works immediately
+1. `sudo raspi-conf`
+  1. Update
+  1. Hostname=pure
+  1. Ensure camera, I2C interface enabled
+  1. Expand partition
+  1. Change locale
+    * disable en_GB.UTF-8
+    * enable en_US.UTF-8
+1. Change resolution in /boot/config.txt file
+  * Framebuffer_width=320
+  * Framebuffer_height=200
+1. Update linux: `sudo apt update` `sudo apt upgrade`
+1. `/donkeycar $ git pull`
+1. `pip install -e .`
+
+### Testing
+1. Test the install
+  * Virtualenv = (dk)
+  * `python` = 3.4.2
+1. `~/d2/python manage.py drive`
+  * http://pure:8887
+  * WORKS
+
+
+### Joystick
+1. Install diagnostic

@@ -43,3 +43,7 @@ https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
 
 https://www.linuxquestions.org/questions/linux-networking-3/can%27t-ping-linux-computer-by-ip-address-unless-it-pings-the-other-computer-first-4175476222/
 
+
+
+### Perl Locale warning
+https://stackoverflow.com/questions/2499794/how-to-fix-a-locale-setting-warning-from-perl
