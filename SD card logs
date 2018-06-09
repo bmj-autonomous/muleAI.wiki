@@ -29,4 +29,8 @@
 
 
 ### Joystick
-1. Install diagnostic
+1. Install and test diagnostic tools
+
+dmesg
+
+bluetoothctl
