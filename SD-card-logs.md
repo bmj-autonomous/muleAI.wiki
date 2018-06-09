@@ -3,7 +3,7 @@
 ## [B] 32 GB - virgen donkeycar
 ### Install
 1. Pure donkeycar image install
-1. `ssh pi@d2` works immediately
+1. `ssh pi@pure` works immediately
 1. `sudo raspi-conf`
   1. Update
   1. Hostname=pure
