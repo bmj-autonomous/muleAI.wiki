@@ -44,3 +44,11 @@ A*61
 
 ## Tutorial 2
 https://learn.adafruit.com/adafruit-ultimate-gps/arduino-wiring
+
+Move Adafruit GPS library into Library folder; 
+/home/user/sketchbook/libraries
+
+Does not work if running gksudo Arduino, since it will look in root. 
+Therefore, go to add library - import library **works**
+
+
