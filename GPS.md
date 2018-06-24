@@ -1,7 +1,7 @@
 
 ## Tutorial 1
 Following https://learn.adafruit.com/adafruit-ultimate-gps/direct-computer-wiring
-
+```
 $GPRMC,083814.000,A,5230.7654,N,01328.3021,E,0.39,214.47,240618,,,A*63
 $GPVTG,214.47,T,,M,0.39,N,0.72,K,A*36
 $GPGGA,083815.000,5230.7653,N,01328.3019,E,1,05,1.93,44.2,M,44.6,M,,*51
@@ -23,7 +23,8 @@ $GPGGA,083818.000,5230.7646,N,01328.3020,E,1,05,1.93,44.2,M,44.6,M,,*52
 $GPGSA,A,3,24,25,14,32,29,,,,,,,,2.15,1.93,0.96*0E
 $GPRMC,083818.000,A,5230.7646,N,01328.3020,E,0.49,177.15,240618,,,A*6B
 $GPVTG,177.15,T,,M,0.49,N,0.90,K,A*3C
-
+```
+```
 $GPRMC,
 083817.000, 	# Current time GMT
 A,				# Status: Void, Active
@@ -35,9 +36,11 @@ A,				# Status: Void, Active
 ,
 ,
 A*61
-
+```
 
 52°30.7647'  013°28.3020'
+**- Works**
+
 
 ## Tutorial 2
 https://learn.adafruit.com/adafruit-ultimate-gps/arduino-wiring
