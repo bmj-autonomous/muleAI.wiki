@@ -1,6 +1,6 @@
 ## [A] 64 GB - Mule
 
-## [B] 32 GB - virgen donkeycar
+## [B] 32 GB - virgin donkeycar
 ### Install
 1. Pure donkeycar image install
 1. `ssh pi@pure` works immediately
