@@ -10,7 +10,8 @@
 1. `sudo apt-get install zsh`
 1. ~`sudo chsh -s /bin/zsh`~
 1. `chsh -s /bin/zsh` Change as user, not root!
-1. `curl -L http://install.ohmyz.sh | sudo sh`
+1. ~`curl -L http://install.ohmyz.sh | sudo sh`~
+1. `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
 
 
 
