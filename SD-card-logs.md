@@ -7,6 +7,9 @@
 1. `ssh pi@donkeypi`, `raspberry` works
 1. `passwd` changed
 1. Hostname changed to `muleai`
+1. `sudo apt-get install zsh`
+1. `sudo chsh -s /bin/zsh`
+
 
 
 
