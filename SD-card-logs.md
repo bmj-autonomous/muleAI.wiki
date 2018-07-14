@@ -1,7 +1,14 @@
 ## [A] 64 GB - Mule
 1. Download donkey_2.5.0_pi3.zip
 1. Run Etcher, flash
-1. 
+1. Created `wpa_supplicant.conf` on `BOOT` partition
+1. Boot RPi with disk
+1. `ping donkeypi.local`, works
+1. `ssh pi@donkeypi`, `raspberry` works
+1. `passwd` changed
+1. Hostname changed to `muleai`
+
+
 
 ## [B] 32 GB - virgin donkeycar
 ### Install
