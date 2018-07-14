@@ -1,4 +1,7 @@
 ## [A] 64 GB - Mule
+1. Download donkey_2.5.0_pi3.zip
+1. Run Etcher, flash
+1. 
 
 ## [B] 32 GB - virgin donkeycar
 ### Install
