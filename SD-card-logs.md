@@ -9,7 +9,7 @@
 1. Hostname changed to `muleai`
 1. `sudo apt-get install zsh`
 1. `sudo chsh -s /bin/zsh`
-
+1. `curl -L http://install.ohmyz.sh | sudo sh`
 
 
 
