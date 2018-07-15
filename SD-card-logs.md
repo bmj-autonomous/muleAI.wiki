@@ -15,7 +15,8 @@
    1. `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
 1. Setup ZSH
    1. Enable `export PATH=$HOME/bin:/usr/local/bin:$PATH`
-   1. Add ```echo "*** PATH ***"
+   1. Add 
+```echo "*** PATH ***"
 sed 's/:/\n/g' <<< "$PATH"
 
 echo "Done with ~.zshrc"```
