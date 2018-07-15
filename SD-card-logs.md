@@ -1,4 +1,17 @@
 ## [A] 64 GB - Mule
+#### New attempt on RPi 3B+
+
+SSH is no longer enabled by default on Raspbian for security reasons.
+
+If you want to enable it, create a file /boot/ssh (or /boot/ssh.txt) and reboot. The file will disappear after the reboot and ssh server will be enabled.
+
+1. Download donkey_2.5.0_pi3.zip
+1. Run Etcher, flash
+
+
+
+
+#### OLD: JUNE 15
 1. Download donkey_2.5.0_pi3.zip
 1. Run Etcher, flash
 1. Created `wpa_supplicant.conf` on `BOOT` partition
