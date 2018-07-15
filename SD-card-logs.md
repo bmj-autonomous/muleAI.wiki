@@ -57,7 +57,12 @@ $ dpkg-reconfigure locales
    1. Error remains
    1. `sudo apt install libqt4-test` Error remains
    1. `sudo apt autoremove`
-
+1. Moved cv2 out of module level for now...
+1. No module named 'Adafruit_PCA9685'
+   1. pip install adafruit-pca9685
+1. No module named 'picamera'
+   1. pip install picamera
+1. DONE
 
 ## [B] 32 GB - virgin donkeycar
 ### Install
