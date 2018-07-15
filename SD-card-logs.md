@@ -25,13 +25,31 @@
    1. `$ git config --global user.email johndoe@example.com`
    1. 10 hour password `git config --global credential.helper 'cache --timeout=36000'`
 1. Git clone
-1. *python mule.py: *
+1. **python mule.py: **
 1. `pip install click`
 1. Install pyyaml
    1. `pip install pyyaml` FAILED
    1. `sudo apt install python-yaml` Doesn't help
    1. `pip install pyyaml==3.10` WORKS
-1. 
+1. Change locale with raspi-config
+   1. en_US.UTF-8 FAILED
+   1. check `/etc/default/locale`
+   1. You can fix the issue by setting the locale to en_US.UTF-8 for example:
+```
+$ export LANGUAGE=en_US.UTF-8
+$ export LANG=en_US.UTF-8
+$ export LC_ALL=en_US.UTF-8
+$ locale-gen en_US.UTF-8
+$ dpkg-reconfigure locales
+```
+1. `ImportError: No module named 'RPi'`
+1. `pip install RPi.GPIO`
+1. ImportError: No module named 'cv2'
+1. ~pip install opencv~
+1. `pip install opencv-python` WORKS
+
+
+
 
 ## [B] 32 GB - virgin donkeycar
 ### Install
