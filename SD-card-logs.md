@@ -5,10 +5,79 @@ SSH is no longer enabled by default on Raspbian for security reasons.
 
 If you want to enable it, create a file /boot/ssh (or /boot/ssh.txt) and reboot. The file will disappear after the reboot and ssh server will be enabled.
 
+##### Basic setup
 1. Download donkey_2.5.0_pi3.zip
 1. Run Etcher, flash
+1. Boot RPi
+1. Created `wpa_supplicant.conf` on `BOOT` partition
+1. raspi-config file system size
+1. Change hostname, password, user stays `pi`
+1. sudo raspi-config network settings
+1. sudo apt update
 
+##### PS3 controller setup
+1. `sudo apt-get install bluetooth libbluetooth3 libusb-dev`
+1. `sudo systemctl enable bluetooth.service`
+1. `sudo usermod -G bluetooth -a pi`
+1. reboot
+1. `wget http://www.pabr.org/sixlinux/sixpair.c`
+1. `gcc -o sixpair sixpair.c -lusb`
+1. `sudo ./sixpair`
 
+Plug in the PS3 with USB cable. Hit center PS logo button. Get and build the command line pairing tool. Run it:
+
+1. wget http://www.pabr.org/sixlinux/sixpair.c
+1. gcc -o sixpair sixpair.c -lusb
+1. sudo ./sixpair
+
+Use bluetoothctl to pair
+
+1. `bluetoothctl`
+1. `agent on`
+1. `devices`
+1. `trust <MAC ADDRESS>`
+1. `default-agent`
+1. `quit`
+
+Unplug USB cable. Hit center PS logo button.
+
+To test that the Bluetooth PS3 remote is working, verify that /dev/input/js0 exists.
+
+`ls /dev/input/js0`
+
+##### FIX perl: warning: Setting locale failed
+Add to .zshrc:
+
+##### Setup zsh
+1. Install ZSH `sudo apt-get install zsh`
+1. `chsh -s /bin/zsh` Change shell as user, not root!
+1. `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
+1. Setup ZSH
+   1. Enable `export PATH=$HOME/bin:/usr/local/bin:$PATH`
+   1. . activate env from donkeycar
+#### Setup vim
+.vimrc
+sudo apt install vim
+sudo apt-get install vim-gui-common
+sudo apt-get install vim-runtime
+
+```
+syntax on
+set number
+"set expandtab
+"set tabstop=4
+"set list
+"set backup
+```
+##### Get MULE
+mkdir git
+cd git
+git clone https://github.com/MarcusJones/muleAI.git
+pip install click
+pip install pyyaml==3.10
+pip install adafruit-pca9685
+pip install RPi.GPIO
+pip install picamera
 
 
 #### OLD: JUNE 15
@@ -111,6 +180,3 @@ $ dpkg-reconfigure locales
 dmesg
 
 bluetoothctl
-
-
-
