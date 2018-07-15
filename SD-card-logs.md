@@ -25,12 +25,13 @@
    1. `$ git config --global user.email johndoe@example.com`
    1. 10 hour password `git config --global credential.helper 'cache --timeout=36000'`
 1. Git clone
+1. *python mule.py: *
 1. `pip install click`
 1. Install pyyaml
    1. `pip install pyyaml` FAILED
    1. `sudo apt install python-yaml` Doesn't help
    1. `pip install pyyaml==3.10` WORKS
-
+1. 
 
 ## [B] 32 GB - virgin donkeycar
 ### Install
