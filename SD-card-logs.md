@@ -15,7 +15,16 @@
    1. `sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"`
 1. Setup ZSH
    1. Enable `export PATH=$HOME/bin:/usr/local/bin:$PATH`
-
+   1. . activate env from donkeycar
+1. Check
+   1. Python version 3.5.3
+   1. `tf.__version__ = '1.8.0'`
+   1. No Keras installed
+1. Set git config
+   1. `$ git config --global user.name "John Doe"
+   1. `$ git config --global user.email johndoe@example.com`
+   1. 10 hour password `git config --global credential.helper 'cache --timeout=36000'`
+   
 
 
 ## [B] 32 GB - virgin donkeycar
