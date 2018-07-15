@@ -56,7 +56,7 @@ $ dpkg-reconfigure locales
    1. `sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev` (Some new installs)
    1. Error remains
    1. `sudo apt install libqt4-test` Error remains
-
+   1. `sudo apt autoremove`
 
 
 ## [B] 32 GB - virgin donkeycar
