@@ -43,11 +43,19 @@ $ locale-gen en_US.UTF-8
 $ dpkg-reconfigure locales
 ```
 1. `ImportError: No module named 'RPi'`
-1. `pip install RPi.GPIO`
+   1. `pip install RPi.GPIO`
 1. ImportError: No module named 'cv2'
-1. ~pip install opencv~
-1. `pip install opencv-python` WORKS
-
+   1. ~pip install opencv~
+   1. `pip install opencv-python` WORKS
+1. ImportError: libImath-2_2.so.12
+   1. `sudo apt install libgtk2.0-dev` Error remains
+   1. `sudo apt-get install python-opencv` WORKS
+1. ImportError: libgstbase-1.0.so.0
+   1. `sudo apt-get install build-essential` (Already installed)
+   1. `sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev` (Already installed)
+   1. `sudo apt-get install python-dev python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libdc1394-22-dev` (Some new installs)
+   1. Error remains
+   1. `sudo apt install libqt4-test` Error remains
 
 
 
