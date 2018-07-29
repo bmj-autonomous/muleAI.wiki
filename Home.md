@@ -12,9 +12,10 @@ As its name suggests, **muleAI** draws inspiration from the [DonkeyCar](http://w
 Tensor flow 1.8 (includes keras as `tf.keras`)
 
 ### Features
-* Extended configuration file 
+* Extended configuration YAML file 
    * As much as possible is exposed to configuration, allowing rapid changing of parameters during racing days
 * Modular software for hardware extensions
    * Inherit from base class, enforcing proper interface
-* Extensive logging messages throughout the project, for faster debugging during development
+* Extensive logging messages throughout the project, for faster debugging
 * New adjustment method for PS3 controller, DPad selects a value, and up/down to change the value allowing performance changes as the car is driving
+* Images are saved directly to numpy arrays
