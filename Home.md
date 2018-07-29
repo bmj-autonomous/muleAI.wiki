@@ -1,10 +1,11 @@
 **muleAI** is a lightweight python library that facilitates research and development in autonomous mobility at RC-scale. 
 
-### Inspiration and motivation
+Mule: the love-child issuing from a male donkey (a jack) and a mare. Reliable. Sure footed. Even tempered. Gets you from point A to B. 
 
-As its name suggests, **muleAI** draws inspiration from the [DonkeyCar](http://www.donkeycar.com/) project. **muleAI** is not a fork, but a systematic ground-up re-implementation of the core functionality with our own priorities in mind:
-* simplicity of user experience 
-* clean, well-structured implementation conforming to standard software design principles 
+**muleAI** was inspired by the [DonkeyCar](http://www.donkeycar.com/) project. **muleAI** is a systematic ground-up re-implementation of some core functionality with some priorities in mind:
+* ease of use for more experienced developers
+* simplicity and consistency in modular design
+* clean, well-structured implementation conforming to standard software design principles
 
 # Release candidate 1.0
 
