@@ -3,9 +3,9 @@
 Mule: the love-child issuing from a male donkey (a jack) and a mare. Reliable. Sure footed. Even tempered. Gets you from point A to B. 
 
 **muleAI** was inspired by the [DonkeyCar](http://www.donkeycar.com/) project. **muleAI** is a systematic ground-up re-implementation of some core functionality with some priorities in mind:
-* ease of use for more experienced developers
-* simplicity and consistency in modular design
-* clean, well-structured implementation conforming to standard software design principles
+* A project for more experienced developers
+* Simplicity and consistency in modular design
+* Clean, well-structured implementation conforming to standard software design principles
 
 # Release candidate 1.0
 
