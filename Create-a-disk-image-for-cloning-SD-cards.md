@@ -15,6 +15,8 @@ udev             8115268         0   8115268   0% /dev
 
 My final command: `sudo dd if=/dev/mmcblk0 of=backup.img bs=1M count=22000 status=progress`
 
+Result: 23.1 GB. Therefore, dd uses bs=1M to be 1024*1024 bytes. 
+
 
 Use dd to create the image. Drop the p1 from the source to get both partitions;
 `sudo dd bs=4M if=/dev/mmcblk0 of=output_img.iso `
