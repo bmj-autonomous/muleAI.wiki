@@ -1,3 +1,8 @@
+SEE THIS https://www.raspberrypi.org/forums/viewtopic.php?f=26&t=5947&start=25
+
+(This one is not so clean: https://www.youtube.com/watch?v=8afcs4y9Igs)
+
+
 Get the list of disks;
 ```
 ➜  ~ df
@@ -8,7 +13,8 @@ udev             8115268         0   8115268   0% /dev
 /dev/mmcblk0p2  61341180   4539376  54292404   8% /media/batman/rootfs
 ```
 
-https://www.youtube.com/watch?v=8afcs4y9Igs 
+My final command: `sudo dd if=/dev/mmcblk0 of=backup.img bs=1M count=22000 status=progress`
+
 
 Use dd to create the image. Drop the p1 from the source to get both partitions;
 `sudo dd bs=4M if=/dev/mmcblk0 of=output_img.iso `
@@ -23,5 +29,7 @@ Start the gui
 `sudo gparted /dev/loop0`
 Resize the image at loop0, apply. 
 
+
+dd if=/dev/YOUR_SD_CARD of=/home/YOUR_USERNAME/Desktop/backup.img bs=1m count=1024
 
 
