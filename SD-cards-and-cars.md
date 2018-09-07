@@ -1,3 +1,20 @@
+# Emily
+SD [A]
+hostname: muleai
+user: pi
+password: 
+
+# Jimmy
+SD [B]
+hostname: donkeyat
+user: pi
+password: 
+
+
+
+
+
+
 ## [A] 64 GB - Mule
 #### New attempt on RPi 3B+
 
